@@ -1,0 +1,8 @@
+La moyenne :
+Avec une moyenne de 10545 µs et une médiane de 10050 µs pour un budget de 11100 µs (~90 Hz), un rapport qui ne donnerait que la moyenne conclurait à tort que la série respecte le budget et tourne confortablement dans les temps, masquant 6 images hors budget (250 pour mille, soit un quart des images) et un pic maximal de 14800 µs.
+
+Réparties ou groupées :
+Les images hors budget sont groupées en une suite continue de 5 images consécutives du numéro 15 au numéro 19 (12400, 13900, 14800, 12100 et 11600 µs), suivie d'une image isolée au numéro 24 (11200 µs).
+
+Une cause possible :
+Le blocage groupé des images 15 à 19 correspond à un passage ponctuel de la scène plus chargé (par exemple l'apparition d'un groupe d'ennemis ou d'effets superposés à l'écran, ou un chargement/décodage de ressources en arrière-plan) qui fait grimper le temps d'image jusqu'à 14800 µs avant le retour à un rythme nominal autour de 10000 µs.
