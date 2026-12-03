@@ -52,5 +52,5 @@ with workspace("chapitre-12"):
     with include("exo9-les_images_hors_budget/projet.jenga"):
         pass
 
-    with include("exo10-les_six_symptomes/projet.jenga"):
+    with include("exo10-le_programme_qui_attend/projet.jenga"):
         pass

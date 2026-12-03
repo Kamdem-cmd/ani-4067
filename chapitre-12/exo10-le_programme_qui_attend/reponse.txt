@@ -1,0 +1,8 @@
+Première mesure :
+Dans vsync_active, les médianes de travail sont faibles (GPU 2100 µs et CPU 2600 µs, bien en deçà du budget de 11111 µs), mais l'intervalle entre images reste bloqué à 16666 µs (cadence plafonnée à 60 Hz) : le programme attend la synchronisation verticale (VSync) de l'écran et non un calcul GPU ou CPU.
+
+Seconde mesure :
+Dans vsync_coupee, les temps de travail restent identiques (GPU 2100 µs, CPU 2600 µs), mais la levée du verrou de synchronisation fait chuter l'intervalle à 2750 µs et grimper la cadence à 363 images par seconde (DANS_LE_BUDGET), confirmant que le bridage venait bien de l'attente de rafraîchissement et non d'une lenteur du rendu.
+
+L'optimiseur pressé :
+Un optimiseur pressé qui ne regarderait que la cadence basse (60 Hz) de la première série conclurait à tort que le moteur est lent ou saturé et tenterait d'optimiser des shaders, des scripts CPU ou des maillages qui ne prennent pourtant que ~2100–2600 µs : rien ne changerait à 60 Hz tant que l'intervalle reste verrouillé sur le cycle d'affichage à 16666 µs.
