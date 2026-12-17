@@ -1,0 +1,8 @@
+Un rayon :
+Entre les positions 3 et 4 avec un seul rayon, le volume bondit de `300` à `1000` (`SAUT_MAX UN 700`) et la coupure de `100` à `1000` : c'est faux en pratique parce qu'un passage devant l'embrasure d'une porte produit une transition progressive de diffraction, jamais un interrupteur binaire.
+
+La porte ouverte :
+À la position 3, le rayon central vers la source est coupé par le mur (`UN 1`), mais les rayons décalés passent par l'ouverture de 80 cm (`TROIS 1`), ce qui donne `v3 = 767` et `c3 = 700` au lieu d'étouffer totalement la source.
+
+Loin ou caché :
+Un son lointain perd surtout de l'énergie globale (atténuation de distance), alors qu'un son caché derrière un mur subit une filtration sélective : les hautes fréquences (aigus) sont absorbées et diffractées bien plus fortement que les graves, d'où l'abaissement de la fréquence de coupure du passe-bas.

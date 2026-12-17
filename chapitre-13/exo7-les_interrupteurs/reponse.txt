@@ -1,0 +1,8 @@
+Le classement :
+Avec tout à 6120 µs, post_traitement arrive en tête (1140 µs économisées lorsqu'on le coupe), suivi des ombres (410 µs), des textures (230 µs) et du brouillard (30 µs), tandis que l'instanciation est dernière à -1220 µs. La somme des coûts vaut TOTAL 590 µs et le temps incompressible hors interrupteurs vaut RESTE 5530 µs.
+
+La surprise :
+Couper le poste instanciation fait passer le temps de carte de 6120 µs à 7340 µs, soit un coût négatif de -1220 µs : le désactiver fait perdre du temps au lieu d'en gagner. Sans instanciation, la scène soumet davantage d'ordres de dessin séparés (changements d'état, frais CPU/driver et surcoûts d'ordonnancement côté GPU), ce qui alourdit l'exécution globale.
+
+Ce qui dépend des pixels :
+Les postes qui agissent sur l'image écran comme post_traitement (1140 µs) et brouillard (30 µs), ainsi que l'échantillonnage de textures (230 µs) selon la couverture, grossiraient fortement si l'on montait la résolution car leur travail s'exécute par pixel ou par fragment. À l'inverse, le coût d'instanciation ou d'envoi des commandes suit surtout le nombre d'objets et d'ordres de dessin dans la scène plutôt que la définition en pixels.

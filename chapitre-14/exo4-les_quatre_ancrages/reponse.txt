@@ -1,0 +1,8 @@
+La carte du lieu :
+Je garderais l'ancrage MONDE pour une carte consultée de temps en temps : elle reste fixe dans l'environnement, conserve des repères spatiaux stables par rapport au décor, et n'encombre pas le champ de vision quand l'utilisateur détourne la tête.
+
+Le corps :
+À l'image 2, où la tête reste en `(0, 0)` mais tourne d'un quart de tour (`hk = 1`), le panneau ancré au corps reste en `(0, -400)` et passe `HORS` du champ de vision : c'est justement ce qu'on veut pour un équipement porté sur le buste ou la ceinture, qui accompagne les déplacements sans pivoter frénétiquement avec chaque regard.
+
+La tête :
+Même lorsque l'ancrage TETE reste `VU` à toutes les images, il est inconfortable à lire parce qu'il suit chaque mouvement de la tête, force la vergence/accommodation à une distance fixe, masque le décor et empêche de le fixer naturellement dans le regard.
